@@ -92,7 +92,7 @@ const Skills: React.FC<SkillsSectionProps> = () => {
               label={skill.label}
               {...iconProps}
               inView={inViewIcons.includes(skill.view)}
-              ref={(el) => (iconRefs.current[index] = el)}
+              ref={(el) => { iconRefs.current[index] = el; }}
             />
           ))}
         </div>

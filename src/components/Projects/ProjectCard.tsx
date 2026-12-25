@@ -18,12 +18,11 @@ const ProjectCard: React.FC<Project> = ({ name, technologies, description, image
 
   const cardRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [keep, setKeep] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting);
+        if (entry.isIntersecting) setIsVisible(true);
       },
       { threshold: 0.5 }
     );
@@ -39,20 +38,14 @@ const ProjectCard: React.FC<Project> = ({ name, technologies, description, image
     };
   }, []);
 
-  useEffect(() => {
-    if (isVisible) {
-      setKeep(true);
-    }
-  }, [isVisible]);
-
   return (
     <div ref={cardRef}>
       <motion.div
         className={`relative overflow-hidden bg-opacity-100 bg-white dark:bg-gray-600 rounded-xl shadow-md w-full max-w-5xl mx-auto mt-8 p-4 lg:p-[48px] backdrop-blur-lg backdrop-filter ${
           isVisible ? 'scale-in' : ''
-        }`}
+        } ${link ? 'hover:shadow-2xl transition-shadow' : ''}`}
         initial={{ scale: 0 }}
-        animate={{ scale: isVisible ? 1 : keep ? 1 : 0 }}
+        animate={{ scale: isVisible ? 1 : 0 }}
         transition={{ duration: 0.2 }}
       >
       <div className="flex justify-between items-start mb-6">
@@ -84,7 +77,7 @@ const ProjectCard: React.FC<Project> = ({ name, technologies, description, image
             </div>
           )}
           {link && (
-            <a href={link} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-md text-lg">
+            <a href={link} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-md text-lg after:absolute after:inset-0 after:content-['']">
               {languageTexts.visit}<span className="sr-only">: {name}</span>
             </a>
           )}

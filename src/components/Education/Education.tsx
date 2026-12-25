@@ -1,5 +1,5 @@
 import React from 'react';
-import EducationCard, {Education} from './EducationCard';
+import EducationCard, {type Education} from './EducationCard';
 import { useRouter } from 'next/router';
 import { getKeys } from '@/languages';
 

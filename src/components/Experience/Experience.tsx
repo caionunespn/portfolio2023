@@ -1,7 +1,7 @@
 import React, {useState, useEffect, useRef} from 'react';
 import { motion, useAnimation } from 'framer-motion';
 import { useRouter } from 'next/router';
-import ExperienceCard, {Experience} from './ExperienceCard';
+import ExperienceCard, {type Experience} from './ExperienceCard';
 import { getKeys } from '@/languages';
 
 const Experience: React.FC = () => {
@@ -114,7 +114,7 @@ const Experience: React.FC = () => {
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
-              ref={(element) => (experienceRefs.current[index] = element as HTMLDivElement)}
+              ref={(element) => { experienceRefs.current[index] = element as HTMLDivElement; }}
               animate={experienceControls}
             >
               <ExperienceCard

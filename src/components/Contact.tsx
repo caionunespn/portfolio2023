@@ -49,9 +49,12 @@ const Contact: React.FC = () => {
       if (res.status === 200) {
         setForm(initialState);
         setSuccess("Mensagem enviada com sucesso");
-      } else if (res.status === 400) {
+      } else {
         setError("Ocorreu um erro no envio de e-mail");
       }
+    }).catch(() => {
+      setLoading(false);
+      setError("Ocorreu um erro no envio de e-mail");
     })
   };
 
