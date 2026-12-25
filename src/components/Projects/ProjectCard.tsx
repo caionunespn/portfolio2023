@@ -8,10 +8,11 @@ export interface Project {
   image: string;
   technologies: string[];
   description: string;
-  learned: string[];
+  learned?: string[];
+  link?: string;
 }
 
-const ProjectCard: React.FC<Project> = ({ name, technologies, description, image, learned }) => {
+const ProjectCard: React.FC<Project> = ({ name, technologies, description, image, learned, link }) => {
   const router = useRouter();
   const languageTexts = getKeys("projects", router.locale) as any;
 
@@ -70,16 +71,23 @@ const ProjectCard: React.FC<Project> = ({ name, technologies, description, image
             alt={`Screenshot do ${name}`}
           />
           <p className="text-lg text-gray-700 my-2 dark:text-white">{description}</p>
-          <div className="mt-4">
-            <h4 className="font-semibold text-lg dark:text-white">{languageTexts.whatILearned}</h4>
-            <div className="flex flex-wrap gap-2 mt-2">
-              {learned.map((learn, index) => (
-                <span key={index} className="px-2 py-1 bg-green-200 text-green-900 rounded-md text-lg">
-                  {learn}
-                </span>
-              ))}
+          {learned && (
+            <div className="mt-4">
+              <h4 className="font-semibold text-lg dark:text-white">{languageTexts.whatILearned}</h4>
+              <div className="flex flex-wrap gap-2 mt-2">
+                {learned.map((learn, index) => (
+                  <span key={index} className="px-2 py-1 bg-green-200 text-green-900 rounded-md text-lg">
+                    {learn}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
+          {link && (
+            <a href={link} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-md text-lg">
+              {languageTexts.visit}<span className="sr-only">: {name}</span>
+            </a>
+          )}
         </div>
       </div>
       </motion.div>

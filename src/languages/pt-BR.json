@@ -10,11 +10,21 @@
         "profilePhoto": "Foto de perfil de Caio Nunes",
         "name": "Oi! Me chamo",
         "position": "Sou Desenvolvedor Full Stack",
-        "stack": "Trabalho com ReactJS, React Native, Flutter, Django e NodeJS"
+        "stack": "Trabalho com React Native, React, Next.js, Svelte, Node.js, Python e Flutter"
     },
     "projects": {
         "title": "Meus Projetos",
         "whatILearned": "O que aprendi:",
+        "visit": "Ver projeto",
+        "catapulta": {
+            "description": "Jogo de tabuleiro online para 2 a 4 pessoas, direto no navegador: troque recursos, funde vilas e saqueie os amigos. Se alguém cair, um bot assume o lugar."
+        },
+        "demol": {
+            "description": "App de fã que lê os sigilos de Ordem Paranormal numa foto e transforma em texto. O modelo de reconhecimento roda no próprio celular, sem conta e sem nuvem."
+        },
+        "thunder": {
+            "description": "App de desktop que guia designers pelo Thunder, um processo para criar visualizações musicais que comunicam a emoção da música. Disponível em português e inglês."
+        },
         "agnesEscola": {
             "description": "Essa aplicação foi desenvolvida para a disciplina que integra disciplinas do 7° semestre da faculdade. Ela é uma extensão da aplicação AGNES, voltada para ajudar mulheres trans a encontrarem escolas que estão alinhadas com o respeito aos direitos das pessoas trans.",
             "learned": ["Web scraping", "Testes automatizados", "Gerenciamento de projetos"]
@@ -25,7 +35,7 @@
         },
         "emergency": {
             "description": "Essa aplicação foi desenvolvida para a disciplina Programação para Dispositivos Móveis. O objetivo da aplicação é salvar no sistema contatos de emergência que podem ser discados rapidamente.",
-            "learned": ["Desenvovimento nativo (Android)", "Acesso a recursos nativos", "Firebase"]
+            "learned": ["Desenvolvimento nativo (Android)", "Acesso a recursos nativos", "Firebase"]
         },
         "smdCarpool": {
             "description": "Essa aplicação foi desenvolvido no projeto que integra disciplinas do 3° semestre da faculdade. O objetivo da aplicação é ser utilizada para gerenciamento de caronas de estudantes do curso Sistemas e Mídias Digitais da Universidade Federal do Ceará. Nela, motoristas e passageiros podem se cadastrar para realizarem essa parceria.",
@@ -42,11 +52,16 @@
     },
     "experience": {
         "title": "Experiências Profissionais",
+        "solar": {
+            "startDate": "Fevereiro de 2024",
+            "endDate": "Presente",
+            "position": "Desenvolvedor Frontend React Native"
+        },
         "suma": {
             "startDate": "Dezembro de 2022",
-            "endDate": "Presente",
+            "endDate": "Dezembro de 2023",
             "position": "Desenvolvedor Full Stack",
-            "description": "Nesse cargo, desenvolvo aplicações para plataformas web e mobile, utilizando Flutter e React, e integro com APIs REST e bancos de dados PostgreSQL. Além disso, participo de todo o ciclo de desenvolvimento, desde a análise de requisitos até os testes e a implantação."
+            "description": "Nesse cargo, desenvolvi aplicações para plataformas web e mobile, utilizando Flutter e React, e integrei com APIs REST e bancos de dados PostgreSQL. Além disso, participei de todo o ciclo de desenvolvimento, desde a análise de requisitos até os testes e a implantação."
         },
         "devari": {
             "startDate": "Agosto de 2019",
@@ -76,7 +91,7 @@
         "master": {
             "institutionName": "Universidade Federal do Ceará",
             "degree": "Mestrado em Ciência da Computação",
-            "endDate": "Presente"
+            "endDate": "2025"
         }
     },
     "contact": {

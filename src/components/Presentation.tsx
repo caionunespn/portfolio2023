@@ -101,7 +101,7 @@ const Presentation: React.FC = () => {
             Github
             <FaGithub size={24} className="ml-2" />
           </LinkButton>
-          <LinkButton link="https://www.linkedin.com/in/caio-eduardo-pereira-nunes-08b51317b/">
+          <LinkButton link="https://www.linkedin.com/in/caio-nunes-08b51317b/">
             LinkedIn
             <FaLinkedin size={24} className="ml-2" />
           </LinkButton>

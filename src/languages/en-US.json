@@ -10,11 +10,21 @@
         "profilePhoto": "Profile photo of Caio Nunes",
         "name": "Hey! I'm",
         "position": "I'm a Full Stack Developer",
-        "stack": "My currently stack is ReactJS, React Native, Flutter, Django and NodeJS"
+        "stack": "I work with React Native, React, Next.js, Svelte, Node.js, Python and Flutter"
     },
     "projects": {
         "title": "Projects",
         "whatILearned": "What I learned:",
+        "visit": "View project",
+        "catapulta": {
+            "description": "Online board game for 2 to 4 players, right in the browser: trade resources, build villages and raid your friends. If someone drops out, a bot takes over."
+        },
+        "demol": {
+            "description": "Fan-made app that reads the sigils from Ordem Paranormal in a photo and turns them into text. The recognition model runs on the phone, with no account and no cloud."
+        },
+        "thunder": {
+            "description": "Desktop app that guides designers through Thunder, a process for creating music visualizations that communicate the emotion of the music. Available in Portuguese and English."
+        },
         "agnesEscola": {
             "description": "This app was developed as the 7th semester project of my graduation. It is an extension of the AGNES app, aimed at helping trans women find schools that are aligned with respect for the rights of trans people.",
             "learned": ["Web scraping", "Automated tests", "Project Management"]
@@ -42,11 +52,16 @@
     },
     "experience": {
         "title": "Professional Experience",
+        "solar": {
+            "startDate": "February 2024",
+            "endDate": "Present",
+            "position": "React Native Frontend Developer"
+        },
         "suma": {
             "startDate": "December 2022",
-            "endDate": "Present",
+            "endDate": "December 2023",
             "position": "Full Stack Developer",
-            "description": "In this role, I develop applications for web and mobile platforms, using Flutter and React, and integrate with REST APIs and PostgreSQL databases. I also take part in the entire development cycle, from requirements analysis to testing and deployment."
+            "description": "In this role, I developed applications for web and mobile platforms, using Flutter and React, and integrated with REST APIs and PostgreSQL databases. I also took part in the entire development cycle, from requirements analysis to testing and deployment."
         },
         "devari": {
             "startDate": "August 2019",
@@ -76,7 +91,7 @@
         "master": {
             "institutionName": "Federal University of Ceará",
             "degree": "Master in Computer Science",
-            "endDate": "Present"
+            "endDate": "2025"
         }
     },
     "contact": {

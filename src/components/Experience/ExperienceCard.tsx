@@ -5,7 +5,7 @@ export interface Experience {
   position: string;
   startDate: string;
   endDate: string;
-  description: string;
+  description?: string;
   stack?: string[];
 }
 
@@ -28,7 +28,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({
         <time className="mb-1 text-sm font-normal leading-none text-gray-500 dark:text-white">{startDate} - {endDate}</time>
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{companyName}</h3>
         <h3 className="text-md text-gray-600 mb-4 dark:text-white">{position}</h3>
-        <p className="mb-4 text-base font-normal text-gray-500 dark:text-white">{description}</p>
+        {description && <p className="mb-4 text-base font-normal text-gray-500 dark:text-white">{description}</p>}
         {stack && (
             <div className="mt-4">
                 <h4 className="font-semibold text-md dark:text-white">Stack:</h4>

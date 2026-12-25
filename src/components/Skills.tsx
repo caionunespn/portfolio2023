@@ -5,6 +5,8 @@ import {
   DiHtml5, DiCss3, DiSass, DiGit, DiMysql, DiDocker, DiPostgresql, DiMongodb, 
   DiGoogleCloudPlatform, DiFirebase  
 } from 'react-icons/di';
+import { SiDjango, SiFlutter, SiNextdotjs, SiSvelte } from 'react-icons/si';
+import { TbBrandReactNative } from 'react-icons/tb';
 import { BiLogoTypescript, BiLogoJavascript } from 'react-icons/bi';
 
 interface SkillsSectionProps {
@@ -22,10 +24,15 @@ const skillsList: Skill[] = [
   { label: 'JavaScript', icon: <BiLogoJavascript />, color: '#f7df1e', view: 'javascript-icon' },
   { label: 'TypeScript', icon: <BiLogoTypescript />, color: '#007acc', view: 'typescript-icon' },
   { label: 'ReactJS', icon: <DiReact />, color: '#61dbfb', view: 'reactjs-icon' },
+  { label: 'React Native', icon: <TbBrandReactNative />, color: '#087ea4', view: 'react native-icon' },
+  { label: 'Next.js', icon: <SiNextdotjs />, color: '#000000', view: 'next.js-icon' },
+  { label: 'Svelte', icon: <SiSvelte />, color: '#ff3e00', view: 'svelte-icon' },
+  { label: 'Flutter', icon: <SiFlutter />, color: '#02569b', view: 'flutter-icon' },
   { label: 'NodeJS', icon: <DiNodejs />, color: '#68a063', view: 'nodejs-icon' },
   { label: 'PHP', icon: <DiPhp />, color: '#777bb3', view: 'php-icon' },
   { label: 'Laravel', icon: <DiLaravel />, color: '#ff2d20', view: 'laravel-icon' },
   { label: 'Python', icon: <DiPython />, color: '#306998', view: 'python-icon' },
+  { label: 'Django', icon: <SiDjango />, color: '#092e20', view: 'django-icon' },
   { label: 'Java', icon: <DiJava />, color: '#007396', view: 'java-icon' },
   { label: 'HTML', icon: <DiHtml5 />, color: '#e34c26', view: 'html-icon' },
   { label: 'CSS', icon: <DiCss3 />, color: '#2965f1', view: 'css-icon' },

@@ -12,7 +12,7 @@ const Footer: React.FC = () => {
         © {new Date().getFullYear()} Caio Nunes. {languageTexts.rights}
         <p>{languageTexts.developed}</p>
         <div className="flex justify-center items-center mt-2">
-        <a href="https://www.linkedin.com/in/caio-eduardo-pereira-nunes-08b51317b/" className="text-gray-500 hover:text-violet-600 mr-4 dark:text-white" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.linkedin.com/in/caio-nunes-08b51317b/" className="text-gray-500 hover:text-violet-600 mr-4 dark:text-white" target="_blank" rel="noopener noreferrer">
             LinkedIn
         </a>
         <a href="https://github.com/caionunespn" className="text-gray-500 hover:text-violet-600 dark:text-white" target="_blank" rel="noopener noreferrer">

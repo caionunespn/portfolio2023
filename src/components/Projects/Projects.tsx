@@ -14,6 +14,27 @@ const Projects: React.FC = () => {
 
   const myProjects: Project[] = [
     {
+      name: 'Catapulta',
+      image: '/catapulta.webp',
+      technologies: ['JavaScript', 'SVG', 'WebSocket', 'Firebase'],
+      description: languageTexts.catapulta.description,
+      link: 'https://caionunespn.github.io/catapulta/',
+    },
+    {
+      name: 'DEMOL',
+      image: '/demol.webp',
+      technologies: ['React Native', 'Expo', 'Python', 'YOLO'],
+      description: languageTexts.demol.description,
+      link: 'https://caionunespn.github.io/demol-web/',
+    },
+    {
+      name: 'Thunder',
+      image: '/thunder.webp',
+      technologies: ['Electron', 'React', 'TypeScript'],
+      description: languageTexts.thunder.description,
+      link: 'https://github.com/caionunespn/thunder-user-guide',
+    },
+    {
       name: 'AGNES escola',
       image: '/escola.png',
       technologies: ['React Native', 'Node JS'],

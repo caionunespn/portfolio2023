@@ -12,6 +12,13 @@ const Experience: React.FC = () => {
 
   const experiences: Experience[] = [
     {
+      companyName: 'Solar Coca-Cola',
+      position: languageTexts.solar.position,
+      startDate: languageTexts.solar.startDate,
+      endDate: languageTexts.solar.endDate,
+      stack: ['React Native'],
+    },
+    {
       companyName: 'SUMA Connect',
       position: languageTexts.suma.position,
       startDate: languageTexts.suma.startDate,
