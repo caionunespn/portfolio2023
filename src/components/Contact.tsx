@@ -1,163 +1,72 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, useAnimation } from 'framer-motion';
+import React, { useState } from 'react';
 import { useRouter } from 'next/router';
 import { getKeys } from '@/languages';
 
-const Contact: React.FC = () => {
-  const router = useRouter();
-  const languageTexts = getKeys("contact", router.locale) as any;
+const initialState = { name: "", email: "", message: "" };
 
-  const controls = useAnimation();
-  const contactRef = useRef<HTMLDivElement>(null);
-  const initialState = {
-    email: "",
-    name: "",
-    message: ""
-  };
-  const [loading, setLoading] = useState(false);
+const Contact = () => {
+  const { locale } = useRouter();
+  const texts = getKeys("contact", locale) as any;
   const [form, setForm] = useState(initialState);
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'invalid' | 'error'>('idle');
+  const sending = status === 'sending';
 
-  const handleChangeValue = (field: string, value: string) => {
-    setForm(previousState => ({...previousState, [field]: value}));
-  }
-
-  function validateEmail(email: string) {
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return regex.test(email);
-  }
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    if (!validateEmail(form.email)) return setError("E-mail inválido");
-
-    setLoading(true);
-    setError("");
-    setSuccess("");
-    
-    fetch('/api/mail', {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/json, text/plain, */*',
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(form)
-    }).then((res) => {
-      setLoading(false);
-      if (res.status === 200) {
-        setForm(initialState);
-        setSuccess("Mensagem enviada com sucesso");
-      } else {
-        setError("Ocorreu um erro no envio de e-mail");
-      }
-    }).catch(() => {
-      setLoading(false);
-      setError("Ocorreu um erro no envio de e-mail");
-    })
+  const change = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setForm((previous) => ({ ...previous, [e.target.name]: e.target.value }));
   };
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (contactRef.current) {
-        const top = contactRef.current.getBoundingClientRect().top;
-        const bottom = contactRef.current.getBoundingClientRect().bottom;
-        const windowHeight = window.innerHeight;
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) return setStatus('invalid');
 
-        if (top < windowHeight && bottom >= 0) {
-          controls.start({ opacity: 1, y: 0 });
-        } else {
-          controls.start({ opacity: 0, y: 50 });
-        }
-      }
-    };
+    setStatus('sending');
+    try {
+      const res = await fetch('/api/mail', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) return setStatus('error');
+      setForm(initialState);
+      setStatus('success');
+    } catch {
+      setStatus('error');
+    }
+  };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [controls]);
+  const shared = { onChange: change, disabled: sending, required: true, maxLength: 5000, className: 'field' };
 
   return (
-    <section id="contact" className="py-12 bg-gray-50 dark:bg-gray-900" ref={contactRef}>
-      <motion.div
-        className="container mx-auto px-4"
-        animate={controls}
-        initial={{ opacity: 0, y: 50 }}
-        transition={{ duration: 0.5 }}
-      >
-        <h2 className="text-4xl font-bold mb-8 text-center text-violet-600 dark:text-white">{languageTexts.title}</h2>
-        <div className="max-w-md mx-auto bg-white rounded-md shadow-md p-6 dark:bg-gray-500">
-          <p className="text-gray-700 text-lg mb-4 dark:text-white">
-            {languageTexts.formDescription + ' '}
-            <a href="mailto:caionunes3000@gmail.com" className="text-violet-500 dark:text-white dark:underline hover:underline">
-              caionunes3000@gmail.com
-            </a>
+    <section id="contact" className="bg-water pb-20 pt-10 sm:pb-28 sm:pt-16">
+      <div className="shell grid gap-10 md:grid-cols-2">
+        <div>
+          <h2 className="text-[clamp(3rem,7.5vw,6rem)] font-extrabold leading-[.92] tracking-[-0.04em]">{texts.title}</h2>
+          <p className="mt-8 text-xl">
+            {texts.formDescription}<br />
+            <a href="mailto:caionunes3000@gmail.com" className="font-bold underline decoration-1 underline-offset-4 hover:decoration-2">caionunes3000@gmail.com</a>
           </p>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label htmlFor="name" className="block text-gray-700 mb-1 dark:text-white">
-                {languageTexts.nameLabel}
-              </label>
-              <input
-                disabled={loading}
-                value={form.name}
-                onChange={(e) => handleChangeValue("name", e.target.value)}
-                type="text"
-                id="name"
-                name="name"
-                className="border rounded-md px-3 py-2 w-full"
-                required
-              />
-            </div>
-            <div>
-              <label htmlFor="email" className="block text-gray-700 mb-1 dark:text-white">
-                E-mail:
-              </label>
-              <input
-                disabled={loading}
-                value={form.email}
-                onChange={(e) => handleChangeValue("email", e.target.value)}
-                type="email"
-                id="email"
-                name="email"
-                className="border rounded-md px-3 py-2 w-full"
-                required
-              />
-            </div>
-            <div>
-              <label htmlFor="message" className="block text-gray-700 mb-1 dark:text-white">
-                {languageTexts.messageLabel}
-              </label>
-              <textarea
-                disabled={loading}
-                value={form.message}
-                onChange={(e) => handleChangeValue("message", e.target.value)}
-                id="message"
-                name="message"
-                className="border rounded-md px-3 py-2 w-full"
-                required
-              />
-            </div>
-            {success && <p className="text-sm text-green-800 my-2">{success}</p>}
-            {error && <p className="text-sm text-red-800 my-2">{error}</p>}
-            <button
-              type="submit"
-              disabled={loading}
-              className="bg-gradient-to-r from-violet-500 to-violet-600 text-white px-6 py-3 rounded-full shadow-md hover:bg-violet-700 transition duration-300 ease-in-out w-full"
-            >
-              {languageTexts.buttonLabel}
-            </button>
-          </form>
         </div>
-      </motion.div>
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label htmlFor="name" className="mb-1.5 block font-bold">{texts.nameLabel}</label>
+            <input {...shared} value={form.name} type="text" id="name" name="name" autoComplete="name" />
+          </div>
+          <div>
+            <label htmlFor="email" className="mb-1.5 block font-bold">{texts.emailLabel}</label>
+            <input {...shared} value={form.email} type="email" id="email" name="email" autoComplete="email" />
+          </div>
+          <div>
+            <label htmlFor="message" className="mb-1.5 block font-bold">{texts.messageLabel}</label>
+            <textarea {...shared} value={form.message} id="message" name="message" rows={5} />
+          </div>
+          <button type="submit" disabled={sending} className="button-sun w-full sm:w-auto">{sending ? texts.sending : texts.buttonLabel}</button>
+          <p role="status" className="font-bold">
+            {status !== 'idle' && !sending && texts[status]}
+          </p>
+        </form>
+      </div>
     </section>
   );
 };
-
-Contact.displayName = 'Contact';
 
 export default Contact;

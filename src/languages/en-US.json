@@ -4,58 +4,116 @@
         "projects": "Projects",
         "professional": "Professional",
         "education": "Education",
-        "contact": "Contact"
+        "contact": "Contact",
+        "menu": "Menu",
+        "language": "Ler em português",
+        "languageShort": "PT",
+        "theme": "Switch between light and dark theme",
+        "skills": "Skills",
+        "skip": "Skip to content"
     },
     "presentation": {
         "profilePhoto": "Profile photo of Caio Nunes",
-        "name": "Hey! I'm",
-        "position": "I'm a Full Stack Developer",
-        "stack": "I work with React Native, React, Next.js, Svelte, Node.js, Python and Flutter"
+        "position": "React Native developer",
+        "intro": "I'm Caio Nunes. I work at Solar Coca-Cola in Fortaleza, Brazil, and hold a master's in Computer Science from UFC.",
+        "stack": "I also work with React, Next.js, Svelte, Node.js, Python and Flutter.",
+        "contact": "Get in touch"
     },
     "projects": {
         "title": "Projects",
         "whatILearned": "What I learned:",
-        "visit": "View project",
         "catapulta": {
-            "description": "Online board game for 2 to 4 players, right in the browser: trade resources, build villages and raid your friends. If someone drops out, a bot takes over."
+            "summary": "Online board game for 2 to 4 players, right in the browser."
         },
         "demol": {
-            "description": "Fan-made app that reads the sigils from Ordem Paranormal in a photo and turns them into text. The recognition model runs on the phone, with no account and no cloud."
+            "summary": "Reads the sigils from Ordem Paranormal in a photo. The model runs on the phone."
         },
         "thunder": {
-            "description": "Desktop app that guides designers through Thunder, a process for creating music visualizations that communicate the emotion of the music. Available in Portuguese and English."
+            "summary": "Guide for creating music visualizations that communicate emotion."
         },
         "agnesEscola": {
+            "summary": "Helps trans women find schools that respect their rights.",
             "description": "This app was developed as the 7th semester project of my graduation. It is an extension of the AGNES app, aimed at helping trans women find schools that are aligned with respect for the rights of trans people.",
-            "learned": ["Web scraping", "Automated tests", "Project Management"]
+            "learned": [
+                "Web scraping",
+                "Automated tests",
+                "Project Management"
+            ]
         },
         "agnes": {
+            "summary": "Support network connecting trans students with their schools.",
             "description": "This application was developed for the course Advanced Topics in Graphic Interface Design. The aim of the application is to provide a support network that connects trans women high school students with their schools. Through the app, they have various tools available to communicate, such as posts from other students, reporting to the school, among others",
-            "learned": ["Systems architecture", "Glassmorphism", "Project Management"]
+            "learned": [
+                "Systems architecture",
+                "Glassmorphism",
+                "Project Management"
+            ]
         },
         "emergency": {
+            "summary": "Emergency contacts saved for quick dialing.",
             "description": "This application was developed for the course Programming for Mobile Devices. The aim of the application is to save emergency contacts in the system that can be dialed quickly.",
-            "learned": ["Native development (Android)", "Access to native resources", "Firebase"]
+            "learned": [
+                "Native development (Android)",
+                "Access to native resources",
+                "Firebase"
+            ]
         },
         "smdCarpool": {
+            "summary": "Rides between Systems and Digital Media students at UFC.",
             "description": "This app was developed as the 3rd semester project of my graduation. The aim of the application is to be used to manage rides for students on the Systems and Digital Media course at the Federal University of Ceará. In it, drivers and passengers can register to carry out this partnership.",
-            "learned": ["Hybrid development", "Material Design", "API Rest", "External APIs integration", "Project Management"]
+            "learned": [
+                "Hybrid development",
+                "Material Design",
+                "API Rest",
+                "External APIs integration",
+                "Project Management"
+            ]
         },
         "notitas": {
+            "summary": "A tool for children to create songs in class.",
             "description": "This app was developed as the 2nd semester project of my graduation. The aim of the application is to be used as a creative resource for children to create songs in the Music class at the University Unit for Early Childhood Education (UUNDC).",
-            "learned": ["MVP creation", "Basic concepts of WebApps development", "Project Management"]
+            "learned": [
+                "MVP creation",
+                "Basic concepts of WebApps development",
+                "Project Management"
+            ]
         },
         "satyr": {
+            "summary": "A satyr defends the forest against the Omega corporation.",
             "description": "This game was developed as the 1st semester project of my graduation. The theme of the game revolves around Satyr, a satyr defender of nature who awakens to fight the Omega corporation, which has been clearing forests for evil purposes.",
-            "learned": ["Basic concepts of game development", "Project Management"]
-        }
+            "learned": [
+                "Basic concepts of game development",
+                "Project Management"
+            ]
+        },
+        "open": "Open project",
+        "code": "View on GitHub",
+        "newTab": "opens in a new tab",
+        "about": "About this project",
+        "filter": "Filter by type",
+        "sort": "Sort",
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "name": "Name (A to Z)",
+        "all": "All",
+        "app": "Apps",
+        "web": "Web",
+        "desktop": "Desktop",
+        "game": "Games",
+        "countOne": "project",
+        "countMany": "projects",
+        "bestiario": {
+            "summary": "Interactive catalog of 116 UX evaluation instruments."
+        },
+        "close": "Close"
     },
     "experience": {
         "title": "Professional Experience",
         "solar": {
             "startDate": "February 2024",
             "endDate": "Present",
-            "position": "React Native Frontend Developer"
+            "position": "React Native Frontend Developer",
+            "description": "I work on the frontend of B2B applications used to sell Solar's product catalog."
         },
         "suma": {
             "startDate": "December 2022",
@@ -99,10 +157,29 @@
         "formDescription": "Send me a message through my e-mail",
         "nameLabel": "Name:",
         "messageLabel": "Message:",
-        "buttonLabel": "Send message"
+        "buttonLabel": "Send message",
+        "emailLabel": "E-mail:",
+        "sending": "Sending...",
+        "success": "Message sent. Thank you!",
+        "invalid": "That e-mail looks incomplete. Check it and try again.",
+        "error": "It could not be sent right now. Try again or write to my e-mail directly."
     },
     "footer": {
         "rights": "All rights reserved.",
         "developed": "Developed with NextJS"
+    },
+    "meta": {
+        "description": "Caio Nunes, React Native developer in Fortaleza, Brazil. Projects, experience and contact."
+    },
+    "skills": {
+        "title": "Skills",
+        "mobile": "Mobile",
+        "front": "Web",
+        "back": "Back end",
+        "data": "Data and cloud"
+    },
+    "scene": {
+        "fire": "Fire",
+        "hint": "or click where the stone should land"
     }
 }

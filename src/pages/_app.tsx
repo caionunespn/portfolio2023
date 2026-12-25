@@ -1,26 +1,29 @@
 import '@/styles/globals.css'
 import type { AppProps } from 'next/app';
 import { ThemeProvider } from "next-themes"
-import { Inter } from 'next/font/google';
+import { Bricolage_Grotesque } from 'next/font/google';
 import Head from 'next/head';
+import { useRouter } from 'next/router';
+import { getKeys } from '@/languages';
 
-const inter = Inter({
-    subsets: ['latin'],
-    variable: '--font-inter',
-});
- 
+const bricolage = Bricolage_Grotesque({ subsets: ['latin'], axes: ['opsz'] });
+
 export default function App({ Component, pageProps }: AppProps) {
+  const { locale } = useRouter();
+  const meta = getKeys("meta", locale) as any;
+
   return (
     <>
-    <Head>
-      <title>Caio Nunes</title>
-      <link rel="icon" href="/favicon.ico" sizes="any" />
-    </Head>
-    <ThemeProvider attribute="class" defaultTheme='light'>
-      <main className={`${inter.variable}`}>
+      <Head>
+        <title>Caio Nunes</title>
+        <meta name="description" content={meta.description} />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+      </Head>
+      <style jsx global>{`:root { --font-bricolage: ${bricolage.style.fontFamily}; }`}</style>
+      <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
         <Component {...pageProps} />
-      </main>
-    </ThemeProvider>
+      </ThemeProvider>
     </>
   );
 }

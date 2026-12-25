@@ -4,58 +4,116 @@
         "projects": "Projetos",
         "professional": "Profissional",
         "education": "Acadêmico",
-        "contact": "Contato"
+        "contact": "Contato",
+        "menu": "Menu",
+        "language": "Read in English",
+        "languageShort": "EN",
+        "theme": "Trocar entre tema claro e escuro",
+        "skills": "Skills",
+        "skip": "Pular para o conteúdo"
     },
     "presentation": {
         "profilePhoto": "Foto de perfil de Caio Nunes",
-        "name": "Oi! Me chamo",
-        "position": "Sou Desenvolvedor Full Stack",
-        "stack": "Trabalho com React Native, React, Next.js, Svelte, Node.js, Python e Flutter"
+        "position": "Desenvolvedor React Native",
+        "intro": "Sou Caio Nunes. Trabalho na Solar Coca-Cola, em Fortaleza, e sou mestre em Ciência da Computação pela UFC.",
+        "stack": "Também trabalho com React, Next.js, Svelte, Node.js, Python e Flutter.",
+        "contact": "Falar comigo"
     },
     "projects": {
         "title": "Meus Projetos",
         "whatILearned": "O que aprendi:",
-        "visit": "Ver projeto",
         "catapulta": {
-            "description": "Jogo de tabuleiro online para 2 a 4 pessoas, direto no navegador: troque recursos, funde vilas e saqueie os amigos. Se alguém cair, um bot assume o lugar."
+            "summary": "Jogo de tabuleiro online para 2 a 4 pessoas, direto no navegador."
         },
         "demol": {
-            "description": "App de fã que lê os sigilos de Ordem Paranormal numa foto e transforma em texto. O modelo de reconhecimento roda no próprio celular, sem conta e sem nuvem."
+            "summary": "Lê os sigilos de Ordem Paranormal numa foto. O modelo roda no celular."
         },
         "thunder": {
-            "description": "App de desktop que guia designers pelo Thunder, um processo para criar visualizações musicais que comunicam a emoção da música. Disponível em português e inglês."
+            "summary": "Guia para criar visualizações musicais que comunicam emoção."
         },
         "agnesEscola": {
+            "summary": "Ajuda mulheres trans a encontrar escolas que respeitam seus direitos.",
             "description": "Essa aplicação foi desenvolvida para a disciplina que integra disciplinas do 7° semestre da faculdade. Ela é uma extensão da aplicação AGNES, voltada para ajudar mulheres trans a encontrarem escolas que estão alinhadas com o respeito aos direitos das pessoas trans.",
-            "learned": ["Web scraping", "Testes automatizados", "Gerenciamento de projetos"]
+            "learned": [
+                "Web scraping",
+                "Testes automatizados",
+                "Gerenciamento de projetos"
+            ]
         },
         "agnes": {
+            "summary": "Rede de apoio que conecta estudantes trans às suas escolas.",
             "description": "Essa aplicação foi desenvolvida para a disciplina Tópicos Avançados em Design de Interfaces Gráficas. O objetivo da aplicação é fornecer uma rede de apoio que conecta mulheres trans estudantes do ensino médio com suas escolas. Através da aplicação, elas têm diversas ferramentas disponíveis para se comunicar como postagens de outras estudantes, denúncia para a escola, dentre outras",
-            "learned": ["Arquitetura de sistemas", "Glassmorphism", "Gerenciamento de projetos"]
+            "learned": [
+                "Arquitetura de sistemas",
+                "Glassmorphism",
+                "Gerenciamento de projetos"
+            ]
         },
         "emergency": {
+            "summary": "Contatos de emergência salvos para discar rápido.",
             "description": "Essa aplicação foi desenvolvida para a disciplina Programação para Dispositivos Móveis. O objetivo da aplicação é salvar no sistema contatos de emergência que podem ser discados rapidamente.",
-            "learned": ["Desenvolvimento nativo (Android)", "Acesso a recursos nativos", "Firebase"]
+            "learned": [
+                "Desenvolvimento nativo (Android)",
+                "Acesso a recursos nativos",
+                "Firebase"
+            ]
         },
         "smdCarpool": {
+            "summary": "Caronas entre estudantes de Sistemas e Mídias Digitais da UFC.",
             "description": "Essa aplicação foi desenvolvido no projeto que integra disciplinas do 3° semestre da faculdade. O objetivo da aplicação é ser utilizada para gerenciamento de caronas de estudantes do curso Sistemas e Mídias Digitais da Universidade Federal do Ceará. Nela, motoristas e passageiros podem se cadastrar para realizarem essa parceria.",
-            "learned": ["Desenvolvimento híbrido", "Material Design", "Desenvolvimento de API Rest", "Integração de APIs externas", "Gerenciamento de projetos"]
+            "learned": [
+                "Desenvolvimento híbrido",
+                "Material Design",
+                "Desenvolvimento de API Rest",
+                "Integração de APIs externas",
+                "Gerenciamento de projetos"
+            ]
         },
         "notitas": {
+            "summary": "Recurso para crianças criarem músicas na aula.",
             "description": "Essa é uma aplicação web que foi desenvolvida no projeto que integra disciplinas do 2° semestre da faculdade. O objetivo da aplicação é ser utilizada como recurso criativo para crianças criarem músicas na disciplina de Música da Unidade Universitária de Educação Infantil (UUNDC).",
-            "learned": ["Criação de MVPs", "Conceitos básicos de desenvolvimento de WebApps", "Gerenciamento de projetos"]
+            "learned": [
+                "Criação de MVPs",
+                "Conceitos básicos de desenvolvimento de WebApps",
+                "Gerenciamento de projetos"
+            ]
         },
         "satyr": {
+            "summary": "Um sátiro defende a floresta contra a corporação Ômega.",
             "description": "Esse jogo foi desenvolvido no projeto que integra disciplinas do 1° semestre da faculdade. A temática do jogo giram em torno de Satyr, um sátiro defensor da natureza que desperta para lutar contra a corporação Ômega, que tem desmatado florestas com propósitos malignos.",
-            "learned": ["Conceitos básicos de desenvolvimento de jogos", "Gerenciamento de projetos"]
-        }
+            "learned": [
+                "Conceitos básicos de desenvolvimento de jogos",
+                "Gerenciamento de projetos"
+            ]
+        },
+        "open": "Abrir projeto",
+        "code": "Ver no GitHub",
+        "newTab": "abre em outra aba",
+        "about": "Sobre o projeto",
+        "filter": "Filtrar por tipo",
+        "sort": "Ordenar",
+        "newest": "Mais novos",
+        "oldest": "Mais antigos",
+        "name": "Nome (A a Z)",
+        "all": "Todos",
+        "app": "Apps",
+        "web": "Web",
+        "desktop": "Desktop",
+        "game": "Jogos",
+        "countOne": "projeto",
+        "countMany": "projetos",
+        "bestiario": {
+            "summary": "Catálogo interativo de 116 instrumentos de avaliação de UX."
+        },
+        "close": "Fechar"
     },
     "experience": {
         "title": "Experiências Profissionais",
         "solar": {
             "startDate": "Fevereiro de 2024",
             "endDate": "Presente",
-            "position": "Desenvolvedor Frontend React Native"
+            "position": "Desenvolvedor Frontend React Native",
+            "description": "Trabalho no frontend de aplicações B2B, usadas na venda do catálogo de produtos da Solar."
         },
         "suma": {
             "startDate": "Dezembro de 2022",
@@ -99,10 +157,29 @@
         "formDescription": "Me manda uma mensagem através do e-mail",
         "nameLabel": "Nome:",
         "messageLabel": "Mensagem:",
-        "buttonLabel": "Enviar mensagem"
+        "buttonLabel": "Enviar mensagem",
+        "emailLabel": "E-mail:",
+        "sending": "Enviando...",
+        "success": "Mensagem enviada. Obrigado!",
+        "invalid": "Esse e-mail parece incompleto. Confira e tente de novo.",
+        "error": "Não deu para enviar agora. Tente de novo ou escreva direto para o meu e-mail."
     },
     "footer": {
         "rights": "Todos direitos reservados.",
         "developed": "Desenvolvido com NextJS"
+    },
+    "meta": {
+        "description": "Caio Nunes, desenvolvedor React Native em Fortaleza. Projetos, experiência e contato."
+    },
+    "skills": {
+        "title": "Skills",
+        "mobile": "Mobile",
+        "front": "Web",
+        "back": "Back-end",
+        "data": "Dados e nuvem"
+    },
+    "scene": {
+        "fire": "Atirar",
+        "hint": "ou clique onde a pedra deve cair"
     }
 }
