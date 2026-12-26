@@ -5,17 +5,18 @@ import { FiMenu, FiMoon, FiSun } from 'react-icons/fi';
 import { getKeys } from '@/languages';
 
 const Header = () => {
-  const { locale } = useRouter();
+  const { locale, pathname } = useRouter();
   const texts = getKeys("header", locale) as any;
   const { resolvedTheme, setTheme } = useTheme();
   const otherLocale = locale === 'en-US' ? 'pt-BR' : 'en-US';
 
   const links = [
-    ['#projects', texts.projects],
-    ['#experience', texts.professional],
-    ['#education', texts.education],
-    ['#skills', texts.skills],
-    ['#contact', texts.contact],
+    ['/#projects', texts.projects],
+    ['/#experience', texts.professional],
+    ['/#education', texts.education],
+    ['/#skills', texts.skills],
+    ['/blog', texts.blog],
+    ['/#contact', texts.contact],
   ];
 
   return (
@@ -24,14 +25,14 @@ const Header = () => {
         {texts.skip}
       </a>
       <div className="shell flex h-16 items-center gap-1">
-        <a href="#main" className="mr-auto text-xl font-extrabold tracking-tight">Caio Nunes</a>
-        <nav className="mr-3 hidden gap-1 md:flex">
+        <Link href="/" className="mr-auto text-xl font-extrabold tracking-tight">Caio Nunes</Link>
+        <nav className="mr-3 hidden gap-1 lg:flex">
           {links.map(([href, label]) => (
-            <a key={href} href={href} className="rounded-xl px-3 py-2 font-semibold hover:bg-ink/10">{label}</a>
+            <Link key={href} href={href} className="rounded-xl px-3 py-2 font-semibold hover:bg-ink/10">{label}</Link>
           ))}
         </nav>
         <Link
-          href="/"
+          href={pathname}
           locale={otherLocale}
           scroll={false}
           hrefLang={otherLocale}
@@ -46,12 +47,12 @@ const Header = () => {
           <FiMoon size={20} aria-hidden className="dark:hidden" />
           <FiSun size={20} aria-hidden className="hidden dark:block" />
         </button>
-        <button type="button" className="icon-button md:hidden" aria-label={texts.menu} popoverTarget="menu">
+        <button type="button" className="icon-button lg:hidden" aria-label={texts.menu} popoverTarget="menu">
           <FiMenu size={22} aria-hidden />
         </button>
-        <nav id="menu" popover="auto" className="menu w-60 rounded-2xl bg-paper p-2 text-coal shadow-2xl md:hidden">
+        <nav id="menu" popover="auto" className="menu w-60 rounded-2xl bg-paper p-2 text-coal shadow-2xl lg:hidden">
           {links.map(([href, label]) => (
-            <a key={href} href={href} onClick={() => document.getElementById('menu')?.hidePopover()} className="block rounded-lg px-4 py-3 text-xl font-bold hover:bg-sun">{label}</a>
+            <Link key={href} href={href} onClick={() => document.getElementById('menu')?.hidePopover()} className="block rounded-lg px-4 py-3 text-xl font-bold hover:bg-sun">{label}</Link>
           ))}
         </nav>
       </div>

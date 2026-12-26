@@ -53,6 +53,7 @@
   .button-outline { @apply button border-2 border-paper/60 hover:border-paper hover:bg-paper hover:text-coal; }
   .icon-button { @apply inline-flex h-11 min-w-11 items-center justify-center rounded-xl px-2 font-bold hover:bg-ink/10; }
   .section-title { @apply text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-none tracking-[-0.035em]; }
+  .article :not(pre) > code { @apply rounded-md bg-black/[.07] px-1.5 py-0.5 text-[.9em] dark:bg-white/15; }
   .field { @apply w-full rounded-xl border-2 border-transparent bg-paper px-4 py-3 text-coal caret-water focus:border-sun disabled:opacity-60; }
 
   /* select nativo personalizável (open-ui); sem suporte, fica o select comum */

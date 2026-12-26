@@ -10,7 +10,8 @@
         "languageShort": "PT",
         "theme": "Switch between light and dark theme",
         "skills": "Skills",
-        "skip": "Skip to content"
+        "skip": "Skip to content",
+        "blog": "Blog"
     },
     "presentation": {
         "profilePhoto": "Profile photo of Caio Nunes",
@@ -169,6 +170,7 @@
         "developed": "Developed with NextJS"
     },
     "meta": {
+        "title": "Caio Nunes | React Native developer",
         "description": "Caio Nunes, React Native developer in Fortaleza, Brazil. Projects, experience and contact."
     },
     "skills": {

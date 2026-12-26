@@ -10,7 +10,8 @@
         "languageShort": "EN",
         "theme": "Trocar entre tema claro e escuro",
         "skills": "Skills",
-        "skip": "Pular para o conteúdo"
+        "skip": "Pular para o conteúdo",
+        "blog": "Blog"
     },
     "presentation": {
         "profilePhoto": "Foto de perfil de Caio Nunes",
@@ -169,6 +170,7 @@
         "developed": "Desenvolvido com NextJS"
     },
     "meta": {
+        "title": "Caio Nunes | Desenvolvedor React Native",
         "description": "Caio Nunes, desenvolvedor React Native em Fortaleza. Projetos, experiência e contato."
     },
     "skills": {
