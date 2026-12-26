@@ -127,10 +127,10 @@ const Portuguese = () => (
       ['Blood Native', ['draw() em Blood', 'Diff em Blood', 'Lista de operações'], 'Código de máquina'],
       ['React Native', ['Componentes em JSX', 'Elementos do React', 'Diff no Fiber'], 'JavaScript no Hermes'],
     ]} caption="As duas versões terminam no mesmo renderizador. A diferença está no que roda antes dele." />
-    <p>A cada mensagem, a função <code>draw</code> descreve a tela inteira. As views são comparadas por caminho e tipo, o diff vira uma lista de operações em palavras de 32 bits e o host aplica tudo em um único commit. A <A href={links.arch}>documentação de arquitetura</A> do projeto explica isso muito bem e vale a leitura mesmo para quem nunca vai escrever uma linha de Blood.</p>
+    <p>A cada mensagem, a função <code>draw</code> descreve a tela inteira. As views são comparadas por caminho e tipo, o diff vira uma lista de operações em palavras de 32 bits e o host, uma camada pequena em JavaScript, aplica tudo em um único commit. A <A href={links.arch}>documentação de arquitetura</A> do projeto explica isso muito bem e vale a leitura mesmo para quem nunca vai escrever uma linha de Blood.</p>
 
     <H2>Primeiro susto: 17 fps</H2>
-    <p>Na primeira medição, o player com o disco girando ficou em 17 quadros por segundo, com a thread de JavaScript em 100%. Um diagnóstico curioso para um app que não tem JavaScript.</p>
+    <p>Na primeira medição, o player com o disco girando ficou em 17 quadros por segundo, com a thread de JavaScript em 100%. Um diagnóstico curioso para um app escrito em Blood.</p>
     <p>A explicação está no modo de desenvolvimento. Para ter hot reload, o Blood Native converte o código para JavaScript, e a documentação diz que essa cópia é cerca de 60 vezes mais lenta. Em release o código vira uma biblioteca nativa ARM64. Com isso, e sem calcular a rotação do disco quando ele está fora da tela, o player chegou aos 60 fps.</p>
     <p>Fica a dica: não tire conclusões de performance do modo dev. Vale para o React Native também.</p>
 
@@ -212,10 +212,10 @@ const English = () => (
       ['Blood Native', ['draw() in Blood', 'Diff in Blood', 'List of operations'], 'Machine code'],
       ['React Native', ['JSX components', 'React elements', 'Diff in Fiber'], 'JavaScript on Hermes'],
     ]} caption="Both versions end at the same renderer. The difference is what runs before it." />
-    <p>On every message, the <code>draw</code> function describes the whole screen. Views are matched by path and type, the diff becomes a list of operations in 32-bit words, and the host applies everything in a single commit. The project&apos;s <A href={links.arch}>architecture document</A> explains this very well, and it&apos;s worth reading even if you never write a line of Blood.</p>
+    <p>On every message, the <code>draw</code> function describes the whole screen. Views are matched by path and type, the diff becomes a list of operations in 32-bit words, and the host, a small JavaScript layer, applies everything in a single commit. The project&apos;s <A href={links.arch}>architecture document</A> explains this very well, and it&apos;s worth reading even if you never write a line of Blood.</p>
 
     <H2>First scare: 17 fps</H2>
-    <p>In my first measurement, the player with the spinning record ran at 17 frames per second, with the JavaScript thread at 100%. A curious diagnosis for an app that has no JavaScript.</p>
+    <p>In my first measurement, the player with the spinning record ran at 17 frames per second, with the JavaScript thread at 100%. A curious diagnosis for an app written in Blood.</p>
     <p>The explanation is development mode. To support hot reload, Blood Native converts your code to JavaScript, and the docs say that copy is about 60 times slower. In release the code becomes a native ARM64 library. With that, and without computing the record&apos;s rotation while it was off screen, the player reached 60 fps.</p>
     <p>Lesson learned: don&apos;t draw performance conclusions from dev mode. That goes for React Native too.</p>
 
