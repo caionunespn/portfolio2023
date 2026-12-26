@@ -88,6 +88,7 @@ const en: typeof pt = {
 const blood = <A href="https://blood-lang.org">Blood</A>;
 const bloodNative = <A href="https://github.com/erkamyaman/blood-native">Blood Native</A>;
 const links = {
+  repo: 'https://github.com/caionunespn/bloodify',
   bench: 'https://github.com/erkamyaman/blood-native/tree/main/examples/bench',
   arch: 'https://github.com/erkamyaman/blood-native/blob/main/docs/ARCHITECTURE.md',
   issues: 'https://github.com/erkamyaman/blood-native/issues',
@@ -105,7 +106,7 @@ const contributions = 'https://github.com/erkamyaman/blood-native/pulls?q=is%3Ap
 const Portuguese = () => (
   <>
     <p>Comecei a contribuir com o {bloodNative} e quis entender como ele se sai contra o React Native, que é com o que eu trabalho. O projeto permite escrever apps de iOS e Android em {blood}, uma linguagem compilada da Anomaly, e o <A href={links.bench}>benchmark do repositório</A> mostra uma busca até 13 vezes mais rápida: 7,2 ms contra 93,7 ms.</p>
-    <p>Esses números vêm de um simulador de iPhone em um Mac M4, e o próprio README avisa que nenhum celular de verdade foi medido. Então criei o Bloodify, um app de música feito para esse comparativo, refiz em React Native com as mesmas telas e funções e coloquei os dois em um Galaxy A07.</p>
+    <p>Esses números vêm de um simulador de iPhone em um Mac M4, e o próprio README avisa que nenhum celular de verdade foi medido. Então criei o <A href={links.repo}>Bloodify</A>, um app de música feito para esse comparativo, refiz em React Native com as mesmas telas e funções e coloquei os dois em um Galaxy A07.</p>
 
     <Clip name="bloodify" width={1200} height={852} label="Três telas do Bloodify em uso: início, player com vídeo e busca" caption="O Bloodify em Blood Native: início, player e busca. Vermelho, claro." />
 
@@ -162,7 +163,7 @@ const Portuguese = () => (
     <BarChart title="CPU por texto digitado" note="Milissegundos por letra na thread do código. Mediana de 10 rodadas." unit="ms" names={pt.names} texts={{ table: pt.table, range: pt.range, group: 'Texto digitado' }} groups={words} />
 
     <H2>Metodologia</H2>
-    <p>Um script em Python controla o aparelho por <code>adb</code>: abre o app, toca e digita do mesmo jeito nos dois. As duas versões são builds de release ARM64, com React Native 0.88.2, e a ordem muda a cada rodada.</p>
+    <p>Um script em Python controla o aparelho por <code>adb</code>: abre o app, toca e digita do mesmo jeito nos dois. As duas versões são builds de release ARM64, com React Native 0.88.2, e a ordem muda a cada rodada. Os scripts, os dados e os dois apps estão no <A href={links.repo}>repositório do Bloodify</A>.</p>
     <ul className="list-disc space-y-2 pl-6">
       <li><strong>Busca:</strong> <code>/proc/PID/task/*/schedstat</code>, que dá o tempo de CPU de cada thread em nanossegundos. Foram 10 rodadas com 5 textos, descontando o consumo do app parado.</li>
       <li><strong>Clock:</strong> o Android muda a velocidade do processador conforme a carga, então também contei ciclos com <code>time_in_state</code>. As proporções da busca foram as mesmas, 5 e 2,9 vezes.</li>
@@ -190,7 +191,7 @@ const Portuguese = () => (
 const English = () => (
   <>
     <p>I started contributing to {bloodNative} and wanted to know how it holds up against React Native, which is what I work with. The project lets you write iOS and Android apps in {blood}, a compiled language by Anomaly, and the <A href={links.bench}>benchmark in the repository</A> shows a search up to 13 times faster: 7.2 ms against 93.7 ms.</p>
-    <p>Those numbers come from an iPhone simulator on an M4 Mac, and the README itself says no real phone was measured. So I created Bloodify, a music app made for this comparison, rebuilt it in React Native with the same screens and features and put both on a Galaxy A07.</p>
+    <p>Those numbers come from an iPhone simulator on an M4 Mac, and the README itself says no real phone was measured. So I created <A href={links.repo}>Bloodify</A>, a music app made for this comparison, rebuilt it in React Native with the same screens and features and put both on a Galaxy A07.</p>
 
     <Clip name="bloodify" width={1200} height={852} label="Three Bloodify screens in use: home, player with video and search" caption="Bloodify in Blood Native: home, player and search. Red, of course." />
 
@@ -247,7 +248,7 @@ const English = () => (
     <BarChart title="CPU by typed text" note="Milliseconds per letter on the app code thread. Median of 10 runs." unit="ms" names={en.names} texts={{ table: en.table, range: en.range, group: 'Typed text' }} groups={words} />
 
     <H2>Methodology</H2>
-    <p>A Python script drives the phone through <code>adb</code>: it opens the app, taps and types the same way in both. Both versions are ARM64 release builds, with React Native 0.88.2, and the order changes on every run.</p>
+    <p>A Python script drives the phone through <code>adb</code>: it opens the app, taps and types the same way in both. Both versions are ARM64 release builds, with React Native 0.88.2, and the order changes on every run. The scripts, the data and both apps are in the <A href={links.repo}>Bloodify repository</A>.</p>
     <ul className="list-disc space-y-2 pl-6">
       <li><strong>Search:</strong> <code>/proc/PID/task/*/schedstat</code>, which gives the CPU time of each thread in nanoseconds. 10 runs with 5 texts, minus what the app uses while idle.</li>
       <li><strong>Clock:</strong> Android changes the processor speed with the load, so I also counted cycles with <code>time_in_state</code>. The search ratios were the same, 5 and 2.9 times.</li>
@@ -285,6 +286,7 @@ const references: [string, string, string][] = [
   ['Software Mansion', 'React Native Reanimated', links.rea],
   ['Android Developers', 'Frame rate', links.rate],
   ['MusicBrainz', 'MusicBrainz', links.mb],
+  ['Caio Nunes', 'Bloodify', links.repo],
 ];
 
 const References = ({ title }: { title: string }) => (
