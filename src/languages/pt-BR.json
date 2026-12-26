@@ -106,7 +106,20 @@
         "bestiario": {
             "summary": "Catálogo interativo de 116 instrumentos de avaliação de UX."
         },
-        "close": "Fechar"
+        "close": "Fechar",
+        "recent": "Recentes",
+        "degree": "Da graduação",
+        "bloodify": {
+            "summary": "App de música feito em Blood Native e em React Native, para comparar os dois no mesmo celular."
+        },
+        "doca": {
+            "summary": "Dock de vidro que troca a barra de tarefas do Windows 11, com launchpad, painel e Alt+Tab com busca."
+        },
+        "openSource": {
+            "title": "Open source",
+            "text": "Contribuo com o Blood Native, com suporte a Windows e ids para testes automatizados.",
+            "link": "Ver contribuições"
+        }
     },
     "experience": {
         "title": "Experiências Profissionais",
@@ -114,7 +127,7 @@
             "startDate": "Fevereiro de 2024",
             "endDate": "Presente",
             "position": "Desenvolvedor Frontend React Native",
-            "description": "Trabalho no frontend de aplicações B2B, usadas na venda do catálogo de produtos da Solar."
+            "description": "Trabalho no frontend de aplicações B2B, usadas na venda do catálogo de produtos da Solar. Entrei como Analista de Desenvolvimento de Sistemas II e, desde outubro de 2024, sou Analista III."
         },
         "suma": {
             "startDate": "Dezembro de 2022",
@@ -124,7 +137,7 @@
         },
         "devari": {
             "startDate": "Agosto de 2019",
-            "endDate": "Novembro de 2022",
+            "endDate": "Dezembro de 2022",
             "position": "Desenvolvedor Full Stack",
             "description": "Na Devari Tecnologia, exerci a função de Desenvolvedor Full Stack, onde estive envolvido na criação de aplicações web e mobile. Utilizei um leque diversificado de tecnologias, para desenvolver soluções inovadoras e funcionais."
         },
@@ -145,13 +158,51 @@
         "bach": {
             "institutionName": "Universidade Federal do Ceará",
             "degree": "Bacharelado em Sistemas e Mídias Digitais",
-            "endDate": "2022"
+            "endDate": "2022",
+            "topic": "TCC: tradução do IMI-TEQ, um questionário que avalia a motivação intrínseca do usuário."
         },
         "master": {
             "institutionName": "Universidade Federal do Ceará",
             "degree": "Mestrado em Ciência da Computação",
-            "endDate": "2025"
-        }
+            "endDate": "2025",
+            "topic": "Pesquisa em Interação Humano-Computador. Dissertação: Thunder: Emotion-Centered Design of Music Visualizations."
+        },
+        "extras": [
+            {
+                "title": "Idiomas",
+                "items": [
+                    {
+                        "name": "Português",
+                        "detail": "nativo"
+                    },
+                    {
+                        "name": "Inglês",
+                        "detail": "fluente (EF SET C2, 80/100)"
+                    },
+                    {
+                        "name": "Espanhol",
+                        "detail": "básico a intermediário"
+                    }
+                ]
+            },
+            {
+                "title": "Cursos",
+                "items": [
+                    {
+                        "name": "Workshop Appsec Training",
+                        "detail": "Conviso, 24 horas, dezembro de 2025"
+                    },
+                    {
+                        "name": "Designing for Trustworthy Technologies",
+                        "detail": "IFIP, setembro de 2025"
+                    },
+                    {
+                        "name": "Complete C# Unity Game Developer 2D",
+                        "detail": "Udemy, outubro de 2024"
+                    }
+                ]
+            }
+        ]
     },
     "contact": {
         "title": "Vamos tomar um café!",
@@ -178,7 +229,8 @@
         "mobile": "Mobile",
         "front": "Web",
         "back": "Back-end",
-        "data": "Dados e nuvem"
+        "data": "Dados e nuvem",
+        "desktop": "Desktop"
     },
     "scene": {
         "fire": "Atirar",

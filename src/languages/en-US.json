@@ -106,7 +106,20 @@
         "bestiario": {
             "summary": "Interactive catalog of 116 UX evaluation instruments."
         },
-        "close": "Close"
+        "close": "Close",
+        "recent": "Recent",
+        "degree": "From my bachelor's degree",
+        "bloodify": {
+            "summary": "A music app built in Blood Native and in React Native, to compare both on the same phone."
+        },
+        "doca": {
+            "summary": "A glass dock that replaces the Windows 11 taskbar, with a launchpad, a control panel and a searchable Alt+Tab."
+        },
+        "openSource": {
+            "title": "Open source",
+            "text": "I contribute to Blood Native, with Windows support and ids for automated tests.",
+            "link": "See contributions"
+        }
     },
     "experience": {
         "title": "Professional Experience",
@@ -114,7 +127,7 @@
             "startDate": "February 2024",
             "endDate": "Present",
             "position": "React Native Frontend Developer",
-            "description": "I work on the frontend of B2B applications used to sell Solar's product catalog."
+            "description": "I work on the frontend of B2B applications used to sell Solar's product catalog. I joined as a Systems Development Analyst II and have been an Analyst III since October 2024."
         },
         "suma": {
             "startDate": "December 2022",
@@ -124,7 +137,7 @@
         },
         "devari": {
             "startDate": "August 2019",
-            "endDate": "November 2022",
+            "endDate": "December 2022",
             "position": "Full Stack Developer",
             "description": "At Devari Tecnologia, I was involved in creating web and mobile applications. I used a diverse range of technologies to develop innovative and functional solutions."
         },
@@ -145,13 +158,51 @@
         "bach": {
             "institutionName": "Federal University of Ceará",
             "degree": "Bachelor's Degree in Systems and Digital Media",
-            "endDate": "2022"
+            "endDate": "2022",
+            "topic": "Final project: translation of IMI-TEQ, a questionnaire that evaluates the user's intrinsic motivation."
         },
         "master": {
             "institutionName": "Federal University of Ceará",
             "degree": "Master in Computer Science",
-            "endDate": "2025"
-        }
+            "endDate": "2025",
+            "topic": "Research in Human-Computer Interaction. Thesis: Thunder: Emotion-Centered Design of Music Visualizations."
+        },
+        "extras": [
+            {
+                "title": "Languages",
+                "items": [
+                    {
+                        "name": "Portuguese",
+                        "detail": "native"
+                    },
+                    {
+                        "name": "English",
+                        "detail": "fluent (EF SET C2, 80/100)"
+                    },
+                    {
+                        "name": "Spanish",
+                        "detail": "basic to intermediate"
+                    }
+                ]
+            },
+            {
+                "title": "Courses",
+                "items": [
+                    {
+                        "name": "Workshop Appsec Training",
+                        "detail": "Conviso, 24 hours, December 2025"
+                    },
+                    {
+                        "name": "Designing for Trustworthy Technologies",
+                        "detail": "IFIP, September 2025"
+                    },
+                    {
+                        "name": "Complete C# Unity Game Developer 2D",
+                        "detail": "Udemy, October 2024"
+                    }
+                ]
+            }
+        ]
     },
     "contact": {
         "title": "Let's have a coffee!",
@@ -178,7 +229,8 @@
         "mobile": "Mobile",
         "front": "Web",
         "back": "Back end",
-        "data": "Data and cloud"
+        "data": "Data and cloud",
+        "desktop": "Desktop"
     },
     "scene": {
         "fire": "Fire",

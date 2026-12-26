@@ -27,6 +27,11 @@ const Projects = () => {
   const [sort, setSort] = useState<Sort>('newest');
 
   const visible = projects.filter((project) => kind === 'all' || project.kind === kind).sort(compare[sort]);
+  const groups = [
+    { id: 'recent', items: visible.filter((project) => !project.degree) },
+    { id: 'degree', items: visible.filter((project) => project.degree) },
+  ].filter(({ items }) => items.length > 0);
+  if (sort === 'oldest') groups.reverse();
 
   return (
     <section id="projects" className="bg-sand pb-16 pt-10 text-ink sm:pb-20 sm:pt-14">
@@ -62,9 +67,21 @@ const Projects = () => {
 
         <p role="status" className="sr-only">{visible.length} {visible.length === 1 ? texts.countOne : texts.countMany}</p>
 
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {visible.map((project) => <ProjectCard key={project.id} project={project} texts={texts} />)}
-        </ul>
+        {groups.map(({ id, items }) => (
+          <div key={id} className="mt-10">
+            <h3 className="text-2xl font-extrabold tracking-tight">{texts[id]}</h3>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+              {items.map((project) => <ProjectCard key={project.id} project={project} texts={texts} />)}
+            </ul>
+          </div>
+        ))}
+
+        <p className="mt-10">
+          <strong className="font-extrabold">{texts.openSource.title}:</strong> {texts.openSource.text}{' '}
+          <a href="https://github.com/erkamyaman/blood-native/pulls?q=is%3Apr+author%3Acaionunespn" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-bold underline underline-offset-4">
+            {texts.openSource.link}<FiArrowUpRight aria-hidden /><span className="sr-only"> ({texts.newTab})</span>
+          </a>
+        </p>
       </div>
     </section>
   );
@@ -74,7 +91,7 @@ const Projects = () => {
 const action = "mt-auto inline-flex min-h-11 items-center gap-1 pb-1 text-base font-bold after:absolute after:inset-0 after:content-['']";
 
 const ProjectCard = ({ project, texts }: { project: Project; texts: any }) => {
-  const { id, name, date, image, color, technologies, link } = project;
+  const { id, name, date, image, color, technologies, link, degree, focus } = project;
   const text = texts[id];
 
   return (
@@ -82,13 +99,13 @@ const ProjectCard = ({ project, texts }: { project: Project; texts: any }) => {
       className="project relative overflow-hidden rounded-2xl text-paper"
       style={{ viewTransitionName: `project-${id}`, backgroundColor: color }}
     >
-      <div className="grid h-full grid-cols-[7rem_1fr] sm:flex sm:flex-col">
-        <div className="relative min-h-36 overflow-hidden sm:aspect-[4/3] sm:min-h-0">
-          <Image className="project-image object-cover" fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 112px" src={image} alt="" />
+      <div className={`grid h-full grid-cols-[7rem_1fr] ${degree ? '' : 'sm:flex sm:flex-col'}`}>
+        <div className={`relative min-h-36 overflow-hidden ${degree ? '' : 'sm:aspect-[16/10] sm:min-h-0'}`}>
+          <Image className="project-image object-cover" fill sizes={degree ? '256px' : '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 256px'} style={{ objectPosition: focus }} src={image} alt="" />
         </div>
         <div className="flex flex-1 flex-col items-start px-4 pt-4">
           <div className="flex w-full items-baseline justify-between gap-3">
-            <h3 className="text-xl font-extrabold leading-tight tracking-tight">{name}</h3>
+            <h4 className={`text-xl font-extrabold leading-tight tracking-tight ${degree ? '' : 'sm:text-2xl'}`}>{name}</h4>
             <span className="text-base tabular-nums">{date.slice(0, 4)}</span>
           </div>
           <p className="mt-1.5 text-base leading-snug">{text.summary}</p>
@@ -122,9 +139,9 @@ const ProjectCard = ({ project, texts }: { project: Project; texts: any }) => {
             <FiX size={22} aria-hidden />
           </button>
           <div className="p-6 sm:p-8">
-            <h3 id={`about-${id}-title`} className="text-3xl font-extrabold leading-tight tracking-tight">{name}</h3>
+            <h4 id={`about-${id}-title`} className="text-3xl font-extrabold leading-tight tracking-tight">{name}</h4>
             <p className="mt-3 leading-relaxed">{text.description}</p>
-            <h4 className="mt-5 text-xl font-bold">{texts.whatILearned}</h4>
+            <h5 className="mt-5 text-xl font-bold">{texts.whatILearned}</h5>
             <ul className="mt-1 list-disc pl-5">
               {text.learned.map((item: string) => <li key={item}>{item}</li>)}
             </ul>

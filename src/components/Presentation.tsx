@@ -32,7 +32,7 @@ const Presentation = () => {
           <a href="https://github.com/caionunespn/" target="_blank" rel="noopener noreferrer" className="button-outline flex-1 sm:flex-none">
             <FaGithub size={20} aria-hidden />GitHub
           </a>
-          <a href="https://www.linkedin.com/in/caio-nunes-08b51317b/" target="_blank" rel="noopener noreferrer" className="button-outline flex-1 sm:flex-none">
+          <a href="https://www.linkedin.com/in/caionunespn/" target="_blank" rel="noopener noreferrer" className="button-outline flex-1 sm:flex-none">
             <FaLinkedin size={20} aria-hidden />LinkedIn
           </a>
         </div>

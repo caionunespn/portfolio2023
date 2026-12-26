@@ -61,9 +61,20 @@ const Career = () => {
                 <p className="text-xl font-extrabold tabular-nums text-sun">{start} - {education[id].endDate}</p>
                 <h3 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight">{education[id].degree}</h3>
                 <p className="mt-2">{education[id].institutionName}</p>
+                {education[id].topic && <p className="mt-3 text-base leading-relaxed">{education[id].topic}</p>}
               </li>
             ))}
           </ol>
+          <div className="mt-12 grid gap-8 md:grid-cols-3">
+            {education.extras.map(({ title, items }: { title: string; items: { name: string; detail: string }[] }) => (
+              <div key={title} className="last:md:col-span-2">
+                <h3 className="text-2xl font-extrabold tracking-tight">{title}</h3>
+                <ul className="mt-3 space-y-2">
+                  {items.map(({ name, detail }) => <li key={name}><strong className="font-bold">{name}</strong>: {detail}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </>

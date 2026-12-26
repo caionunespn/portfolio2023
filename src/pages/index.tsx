@@ -20,7 +20,7 @@ export default function Home() {
       <Seo title={meta.title} description={meta.description} path="" card="home" data={{
         '@type': 'Person', name: 'Caio Nunes', jobTitle: meta.title.split(' | ')[1], image: `${site}/profile.jpg`, url: site, inLanguage: undefined,
         worksFor: { '@type': 'Organization', name: 'Solar Coca-Cola' },
-        sameAs: ['https://github.com/caionunespn', 'https://www.linkedin.com/in/caio-nunes-08b51317b/'],
+        sameAs: ['https://github.com/caionunespn', 'https://www.linkedin.com/in/caionunespn/'],
       }} />
       <Header />
       <main id="main">
