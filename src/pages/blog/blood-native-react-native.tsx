@@ -1,14 +1,8 @@
-import Seo from '@/components/Seo';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import Edge from '@/components/Edge';
+import Article, { A, Code, H2 } from '@/components/Article';
 import Clip from '@/components/Clip';
 import { BarChart, DataTable, ThreadChart, type BarGroup, type Series } from '@/components/Charts';
-import { bloodPost, site } from '@/posts';
-
-const path = `/blog/${bloodPost.slug}`;
+import { bloodPost } from '@/posts';
 
 // Medianas, com o menor e o maior valor, de bench/*.jsonl no repositório do Bloodify.
 const pair = (label: string, blood: [number, number, number], rn: [number, number, number]): BarGroup => ({
@@ -32,14 +26,6 @@ const threads = [
   { series: 'rn' as Series, code: 5.2, ui: 17.3, render: 37.9, total: 93.7 },
   { series: 'rnjs' as Series, code: 26.2, ui: 19.2, render: 36.8, total: 115.7 },
 ];
-
-const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-2 underline-offset-4 hover:decoration-[#d8432b]">{children}</a>
-);
-const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="pt-8 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{children}</h2>;
-const Code = ({ children }: { children: string }) => (
-  <pre tabIndex={0} className="overflow-x-auto rounded-2xl bg-coal p-5 text-[.95rem] leading-relaxed text-paper"><code>{children}</code></pre>
-);
 
 const bloodCode = `let angle = v.spring("vinyl_spin", s.angle, native.Motion {
     stiffness: 110.0
@@ -69,20 +55,16 @@ const searchCode = `priv fn song_score(t: Track, words: Vec<str>) -> u64 {
 }`;
 
 const pt = {
-  ...bloodPost.pt,
   names: { blood: 'Blood Native', rn: 'React Native', rnjs: 'React Native sem native driver' },
   table: 'Ver os números em tabela',
   range: 'de menor a maior,',
   references: 'Referências',
-  back: 'Voltar para o blog',
 };
 const en: typeof pt = {
-  ...bloodPost.en,
   names: { blood: 'Blood Native', rn: 'React Native', rnjs: 'React Native without native driver' },
   table: 'See the numbers as a table',
   range: 'lowest to highest,',
   references: 'References',
-  back: 'Back to the blog',
 };
 
 const blood = <A href="https://blood-lang.org">Blood</A>;
@@ -317,33 +299,12 @@ const Pipeline = ({ columns, shared, caption }: { columns: [string, string[], st
 );
 
 export default function BloodNativeArticle() {
-  const { locale } = useRouter();
-  const english = locale === 'en-US';
-  const texts = english ? en : pt;
+  const english = useRouter().locale === 'en-US';
 
   return (
-    <>
-      <Seo title={`${texts.title} | Caio Nunes`} description={texts.description} path={path} card={bloodPost.slug} published={bloodPost.published}
-        data={{ '@type': 'BlogPosting', headline: texts.title, datePublished: bloodPost.published, author: { '@type': 'Person', name: 'Caio Nunes', url: site } }} />
-      <Header />
-      <main id="main" className="bg-paper text-coal dark:bg-rock dark:text-paper">
-        <article>
-          <header className="bg-sky text-ink">
-            <div className="shell pb-8 pt-10 sm:pb-12 sm:pt-16">
-              <h1 className="max-w-5xl text-[clamp(2.4rem,6vw,4.75rem)] font-extrabold leading-[.98] tracking-[-0.035em]">{texts.title}</h1>
-              <p className="mt-6 text-lg font-semibold">Caio Nunes, <time dateTime={bloodPost.published}>{texts.date}</time></p>
-            </div>
-            <Edge shape={0} className="text-grass" />
-            <div className="bg-grass"><Edge shape={1} className="text-paper dark:text-rock" /></div>
-          </header>
-          <div className="article mx-auto max-w-[46rem] space-y-5 px-5 pb-20 pt-8 leading-relaxed sm:px-8">
-            {english ? <English /> : <Portuguese />}
-            <References title={texts.references} />
-            <p className="pt-6"><Link href="/blog" className="font-semibold underline decoration-2 underline-offset-4">{texts.back}</Link></p>
-          </div>
-        </article>
-      </main>
-      <Footer />
-    </>
+    <Article post={bloodPost}>
+      {english ? <English /> : <Portuguese />}
+      <References title={(english ? en : pt).references} />
+    </Article>
   );
 }
