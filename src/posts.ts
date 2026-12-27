@@ -23,12 +23,12 @@ export const rubroPost: Post = {
   published: '2026-12-27',
   pt: {
     title: 'Rubro: um shadcn/ui para Blood Native',
-    description: 'Rubro é um kit de componentes para Blood Native. Um comando copia o código para o seu app e ele passa a ser seu. Como funciona, o que o compilador rejeitou e as contraindicações.',
+    description: 'Um kit de componentes que você copia para o seu app com um comando. O que vem nele, por que copiar em vez de instalar e o que aprendi fazendo.',
     date: '27 de dezembro de 2026',
   },
   en: {
     title: 'Rubro: a shadcn/ui for Blood Native',
-    description: 'Rubro is a component kit for Blood Native. One command copies the code into your app, and it is yours from then on. How it works, what the compiler rejected and the side effects.',
+    description: 'A component kit you copy into your app with one command. What is in it, why copy instead of install, and what I learned making it.',
     date: 'December 27, 2026',
   },
 };
