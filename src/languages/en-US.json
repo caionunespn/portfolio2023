@@ -101,6 +101,7 @@
         "web": "Web",
         "desktop": "Desktop",
         "game": "Games",
+        "library": "Libraries",
         "countOne": "project",
         "countMany": "projects",
         "bestiario": {
@@ -111,6 +112,9 @@
         "degree": "From my bachelor's degree",
         "bloodify": {
             "summary": "A music app built in Blood Native and in React Native, to compare both on the same phone."
+        },
+        "rubro": {
+            "summary": "Component kit for Blood Native. One command copies the code into your app."
         },
         "doca": {
             "summary": "A glass dock that replaces the Windows 11 taskbar, with a launchpad, a control panel and a searchable Alt+Tab."

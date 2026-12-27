@@ -101,6 +101,7 @@
         "web": "Web",
         "desktop": "Desktop",
         "game": "Jogos",
+        "library": "Bibliotecas",
         "countOne": "projeto",
         "countMany": "projetos",
         "bestiario": {
@@ -111,6 +112,9 @@
         "degree": "Da graduação",
         "bloodify": {
             "summary": "App de música feito em Blood Native e em React Native, para comparar os dois no mesmo celular."
+        },
+        "rubro": {
+            "summary": "Kit de componentes para Blood Native. Um comando copia o código para o seu app."
         },
         "doca": {
             "summary": "Dock de vidro que troca a barra de tarefas do Windows 11, com launchpad, painel e Alt+Tab com busca."

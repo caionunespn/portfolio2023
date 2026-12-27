@@ -6,7 +6,7 @@ import { FiArrowUpRight, FiPlus, FiX } from 'react-icons/fi';
 import { getKeys } from '@/languages';
 import { projects, type Kind, type Project } from '@/projects';
 
-const kinds: Kind[] = ['app', 'web', 'game', 'desktop'];
+const kinds: Kind[] = ['app', 'web', 'game', 'desktop', 'library'];
 type Sort = 'newest' | 'oldest' | 'name';
 
 const compare: Record<Sort, (a: Project, b: Project) => number> = {

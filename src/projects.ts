@@ -1,4 +1,4 @@
-export type Kind = 'app' | 'web' | 'desktop' | 'game';
+export type Kind = 'app' | 'web' | 'desktop' | 'game' | 'library';
 
 export interface Project {
   id: string;
@@ -17,6 +17,7 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  { id: 'rubro', name: 'Rubro', kind: 'library', date: '2026-12', image: '/rubro.webp', color: '#a81028', technologies: ['Blood Native', 'Node.js'], link: 'https://rubro-ui.pages.dev/' },
   { id: 'doca', name: 'Doca', kind: 'desktop', date: '2026-12', image: '/doca.webp', color: '#1d3f8f', technologies: ['Rust', 'Windows 11'], link: 'https://github.com/caionunespn/doca' },
   { id: 'bloodify', name: 'Bloodify', kind: 'app', date: '2026-12', image: '/bloodify.webp', color: '#7a1022', technologies: ['Blood Native', 'React Native', 'Expo'], link: 'https://github.com/caionunespn/bloodify' },
   { id: 'bestiario', name: 'Bestiário UX', kind: 'web', date: '2026-12', image: '/bestiario.webp', color: '#1f5a4c', technologies: ['Svelte', 'TypeScript'], link: 'https://bestiario-ux.pages.dev/' },
